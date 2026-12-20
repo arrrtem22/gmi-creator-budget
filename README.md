@@ -1,15 +1,15 @@
-# Hook Lab
+# Creator Budget
 
-Turn a creator brief into five short-form video hooks. Each comes with a spoken opener and a first shot you can film. One request runs on [GMI Cloud](https://www.gmicloud.ai/).
+Compare what it would cost to draft hooks, captions, or scripts for a batch of short videos. Creator Budget reads current token rates in GMI Cloud’s model catalog. It only sends a read-only request and never submits inference jobs.
 
 ## Run it
 
-Requires Python 3.10+ and a [GMI Cloud inference key](https://console.gmicloud.ai/). Set `GMI_API_KEY` in your environment; the script uses it only for the GMI endpoint.
+Requires Python 3.10+ and a GMI Cloud API key for catalog access. Set `GMI_API_KEY` in your environment.
 
 ```sh
-python3 hook_lab.py brief.txt
+python3 creator_budget.py --posts 100 --input-tokens 400 --output-tokens 200
 ```
 
-Replace `brief.txt` with your product, audience, and video goal. Add `--json` for structured output, model ID, and usage. The default model is `google/gemini-3.5-flash-lite`.
+Token counts are per post. Repeat `--model` with exact GMI model IDs to compare other text models. Estimates use listed uncached token rates and any per-request fee. Actual token counts, discounts, and media charges may differ.
 
-The included example is for [Outnumber](https://useoutnumber.com). Use Hook Lab for the opener, then take the idea into your social publishing workflow.
+Built for creators planning content batches with [Outnumber](https://useoutnumber.com).
